@@ -176,7 +176,7 @@ int FileSim::mv(std::string originPath, std::string destPath) {
 }
 
 void FileSim::search(std::string key) {
-
+    // comments
 }
 
 // ===========Hash Table===========
@@ -187,13 +187,16 @@ HashNode *FileSim::createNode(std::string _key, Inode *_iptr, HashNode *_next) {
 
 // Hash Function
 unsigned int FileSim::hashFunction(string s) {
-
+    
     return 0;
 }
 
 // Search Method
 HashNode *FileSim::searchItem(string key) {
- 
+
+    return 0;
+}
+
     return nullptr; // Key not found
 }
 
