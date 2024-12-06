@@ -76,6 +76,22 @@ int handleCommand(std::string command, std::vector<std::string>& args, FileSim* 
     return 0;
 }
 
+//TEST HASH Table
+/*
+void testHashTable(FileSim& fs) {
+    fs.resetCollisions();
+    for (int i = 0; i < 10; ++i) {
+        std::string dirName = "dir" + std::to_string(i);
+        std::string fileName = "file" + std::to_string(i);
+
+        fs.mkdir(dirName);
+        fs.cd(dirName);
+        fs.touch(fileName);
+        fs.cd("..");
+    }
+    std::cout << "Collisions: " << fs.getCollisions() << std::endl;
+}
+*/
 int main(int argc, char* argv[]) {
 
     if(argc!=1 && argc != 2) 
@@ -125,6 +141,8 @@ int main(int argc, char* argv[]) {
             lastReturnValue = handleCommand(command, input_args, &fs);
         }
     }
+
+    //testHashTable(fs);
     return 0;
 }
 

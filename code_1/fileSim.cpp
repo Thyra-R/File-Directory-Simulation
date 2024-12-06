@@ -39,7 +39,19 @@ FileSim::FileSim(int _diskSize) : numCollisions(0) {
 
 FileSim::~FileSim() {
     // Any postprocessing that may be required
-    
+    for(int i=0; i<tableSize; i++)
+    {
+        HashNode *curr = table[i];
+
+        while(curr)
+        {
+            HashNode *temp = curr;
+            curr = curr->next;
+            delete temp->iptr;
+            delete temp;
+        }
+    }
+    delete[] table;
 }
 
 
@@ -539,7 +551,7 @@ HashNode *FileSim::searchItem(string key) {
 
     do
     {
-        if (table[index] != nullptr && table[index]->key == key) //found key
+        if (table[index] && table[index]->key == key) //found key
         {
             cout << nodeToPath(table[index]->iptr) << endl;
             newNode = table[index];
@@ -586,7 +598,33 @@ bool FileSim::insertItemLinear(std::string _key, Inode *_iptr) {
 }
 
 bool FileSim::insertItemQuadratic(std::string _key, Inode *_iptr) {
+    HashNode *new_node = createNode(_key, _iptr, nullptr); //create hash node
 
+    if(numElements >= tableSize * loadFactor)
+    {
+        resizeHashTable();
+    }
+
+    int index = hashFunction(_key); //get index from hash function
+    int og_index = index;
+    int increment = 1;
+    int collisions = 0;
+
+    while(table[index])
+    {
+        index = (og_index + increment * increment) % tableSize; //Move over i^2 and check
+        increment++;
+        if(increment >= tableSize) //Table is full, just in case
+        {
+            delete new_node;
+            return false;
+        }
+        collisions++;
+    }
+    
+    table[index] = new_node;
+    numElements++;
+    numCollisions += collisions;
     return true;
 }
 
