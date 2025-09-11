@@ -1,15 +1,14 @@
-# CSCI 2275 – Data Structures - Final Project
-Start out by reading [CSCI2270_Project_Fall_2024.pdf](CSCI2270_Project_Fall_2024.pdf) document and familiarizing yourself with the starter code. 
+**Disclaimer: I did not write all of the code in this project, some of it was written by my school's CS department. I wrote the entire fileSim.cpp, which is the bulk of the project, and the testHashTable function in the main_1.cpp file. 
 
-This program simulates file systems. In this program, you will be able to store and organize files and directories. There is a maxium amount of memory that this program will be able to store. Files and directories (even empty directories) take up a certain amount disk space. If you reach the memory limit, you will be unable to store anything more. 
+This program's purpose is to simulate a file system where you can store and organize files and directories. There is a maxium amount of memory that the file system will be able to store. Files and directories (even empty directories) take up a certain amount disk space. If you reach the memory limit, you will be unable to store anything more. 
 
-When the program is launched, it will start out with one root directory that files and directories can be added in. If you type help in the command line you will be shown a list of 13 valid commands that perform different helpful functions with in your file system:
+When the program is launched, it will start out with one root directory that files and directories can be added in. If you type help in the command line you will be shown a list of 13 valid commands that perform different helpful functions within your file system:
 
 quit: Exit out of the simulator.
 
 touch: This command requires 1 argument. It will add a file with the name of that argument under the directory you are currently in. 
 
-edit: Edits a file's data. This command requires 2 arguments. The first argument should be the name of the file. The second argument should be the data that you want to add to the file.
+edit: Edits a file's data. This command requires 2 arguments. The first argument should be the name of the file. The second argument should be the data that you want in the file.
 
 mkdir: This command requires 1 argument. It will add a directory with the name of that argument under the directory you are currently in.
 
